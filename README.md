@@ -2,15 +2,19 @@
 
 壁纸制作 [MaxforCherubim](https://github.com/MaxforCherubim)。非官方同人项目，供 Windows 上的 Wallpaper Engine 使用。
 
+**直接使用壁纸**　打开 [Steam 创意工坊作品页](https://steamcommunity.com/sharedfiles/filedetails/?id=3864174465)，或在 Wallpaper Engine 创意工坊搜索「白色相簿2 五人收藏卡」。作品通过工坊审核后即可订阅，订阅版无需运行下面的生成工具。若链接暂时不可见，可稍后再试。
+
 [下载源码 ZIP](https://github.com/MaxforCherubim/wa2-winter-cards/archive/refs/heads/main.zip) · [提交问题](https://github.com/MaxforCherubim/wa2-winter-cards/issues/new/choose) · [查看已有反馈](https://github.com/MaxforCherubim/wa2-winter-cards/issues)
 
 五张收藏卡在桌面上翻转。冬马和纱和小木曾雪菜各有 5 套立绘，杉浦小春、和泉千晶和风冈麻理各有 3 套，共 19 套，场景随服装变化。横屏右上角可以显示本地曲目和播放进度，竖屏时移至底部。隐藏纪念卡涉及结局，未通关时建议先关闭。
+
+## 从源码构建个人版
 
 这份源码只含制作工具和壁纸模板。程序从每位使用者自己持有的《WHITE ALBUM2》本篇和 Special Contents 中读取图片、标志和字形。程序仅以只读方式访问游戏文件，在源码目录下新建独立的个人使用版本，不修改游戏，也不联网下载素材。
 
 **禁止二次分发读取到的游戏数据及其转换结果。请勿将生成的 private-* 目录、含素材的壁纸或游戏文件上传到创意工坊、代码仓库或网盘分享。** 游戏素材权利归 AQUAPLUS 等相关权利人所有。请阅读 [AQUAPLUS 素材使用说明](https://aquaplus.jp/copyright/)。自制代码采用署名、非商用共享条款，见 LICENSE.txt。
 
-## 在本机生成
+### 在本机生成
 
 1. 解压源码，放在游戏目录以外的可写位置。建议使用本地非同步目录。准备 Node.js 22 和 FFmpeg，确认终端中可以运行 node 和 ffmpeg。
 2. 准备自己的 PC 版游戏。Special Contents 中需有 char.pak、bak.pak、fnt.pak 和 grp.pak，本篇中需有 grp.pak。其他版本如文件格式不同可能无法使用。

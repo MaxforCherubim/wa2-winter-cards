@@ -44,9 +44,11 @@ function showPlace(from,to,amount){
  const festival=to==='festival'?amount:from==='festival'?1-amount:0
  const light=ease((festival-.41)/.59)
  const mix=to==='festival'?light:from==='festival'?1-light:amount
- if(oldFrom==='festival'||oldTo==='festival'||festival>0)
-  stage.style.translate='0 '+(ease(festival/.52)*(w/h<=1.25?2.5:10))+'vh'
+ const cafe=to==='cafe'?mix:from==='cafe'?1-mix:0
+ if(oldFrom==='festival'||oldTo==='festival'||oldFrom==='cafe'||oldTo==='cafe'||festival>0||cafe>0)
+  stage.style.translate='0 '+(ease(festival/.52)*(w/h<=1.25?2.5:10)+ease(cafe/.65)*(w/h<=1.25?0:8.5))+'vh'
  document.body.classList.toggle('campus',light>.01)
+ document.body.classList.toggle('tearoom',cafe>.04)
  if(from!==oldFrom||to!==oldTo){
   for(const [id,layer] of scenes){
    layer.style.zIndex=id===to?1:0

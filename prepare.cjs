@@ -64,7 +64,7 @@ for (const id of ['kaz001104','kaz006101','set003102','set001101','set006102','k
                   'koh018003','izu001002','izu002003','mar004002','mar022004']) portraits[id] = id
 convert(special,'char',portraits,'portraits','.png')
 convert(special,'bak',{kazusa:'b105300', setsuna:'b100101', koharu:'b203813', mari:'b202703',
-  chiaki:'b201510', festival:'b106400', theater:'b201500'})
+  chiaki:'b201510', festival:'b106400', theater:'b201500', cafe:'b100810'})
 convert(special,'grp',{'vow-kazusa':'v400100', vows:'v220201'})
 convert(main,'grp',{'vow-setsuna':'v208800'})
 convert(special,'grp',{'card-mark':'t0011old',logo:'catch_wa2'},'art','.png')

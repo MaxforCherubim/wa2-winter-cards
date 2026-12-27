@@ -94,6 +94,14 @@ header{filter:drop-shadow(0 1px 6px #03091d)}
 
 #locations .chiaki{background-size:auto max(100vh,85vw);background-position:88% 40%}
 #locations .kazusa{background-position:left center}
+#locations .cafe{background-size:max(100%,197vh) auto;background-position:right clamp(-22vh,calc(20vh - 17vw),-10vh)}
+@media(min-aspect-ratio:1251/1000){
+ .tearoom #nowPlaying{left:3vw;right:auto}
+}
+@media(max-aspect-ratio:5/4){
+ .tearoom #nowPlaying{top:auto;bottom:4.2vh;right:50%;font-size:min(3.55vw,1.65vh)}
+ #locations .cafe{background-size:cover;background-position:right top}
+}
 #locations:after{background:linear-gradient(90deg,#09182c91,#07122959 36%,#0d1e3933),linear-gradient(0deg,#0615356b,transparent 60%)}
 header{filter:drop-shadow(0 1px 4px #001236) drop-shadow(0 1px 10px #082549)}
 /* The lettering has a fixed aspect ratio. Keep it in the central safe area,

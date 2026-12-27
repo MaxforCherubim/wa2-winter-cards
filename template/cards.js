@@ -10,7 +10,7 @@ const album=[
  art.src='portraits/'+file+'.png'
  const place=({
   kazusa:['festival','kazusa','kazusa'],
-  setsuna:['festival','setsuna','setsuna'],
+  setsuna:['festival','setsuna','setsuna','setsuna','cafe'],
   chiaki:['chiaki','festival','theater']
  })[id]?.[v]||id
  return {id,art,name,en,x,tint,v,place,row}
