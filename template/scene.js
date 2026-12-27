@@ -17,7 +17,7 @@ const flakes=Array.from({length:155},()=>{
 })
 const ctx=document.querySelector('#snow').getContext('2d')
 const playback={profile:'auto',onBattery:false,paused:false,bonus:true,fps:30,
- get quality(){return this.profile==='auto'?(this.onBattery?'quiet':'balanced'):this.profile}}
+ get quality(){return this.profile==='auto'?(this.onBattery?'quiet':'smooth'):this.profile}}
 if(navigator.getBattery){
  navigator.getBattery().then(battery=>{
   function refresh(){playback.onBattery=!battery.charging}
@@ -31,6 +31,7 @@ const scenes=new Map([...places].map(place=>{
  const layer=document.createElement('div')
  layer.className=place
  layer.style.backgroundImage='url("art/'+place+'.jpg")'
+ if(place==='festival')layer.innerHTML='<div class="banner"></div>'
  layer.style.opacity='0'
  sceneRoot.append(layer)
  return [place,layer]
@@ -39,33 +40,40 @@ let oldFrom,oldTo,oldAmount
 function showPlace(from,to,amount){
  if(from===to)amount=1
  if(from===oldFrom&&to===oldTo&&amount===oldAmount)return
+ // Lower the wheel before the lettering fades in. Reverse that order on exit.
  const festival=to==='festival'?amount:from==='festival'?1-amount:0
- stage.style.translate='0 '+(festival*9.6)+'vh'
- document.body.classList.toggle('campus',festival>.08)
+ const light=ease((festival-.41)/.59)
+ const mix=to==='festival'?light:from==='festival'?1-light:amount
+ if(oldFrom==='festival'||oldTo==='festival'||festival>0)
+  stage.style.translate='0 '+(ease(festival/.52)*(w/h<=1.25?2.5:10))+'vh'
+ document.body.classList.toggle('campus',light>.01)
  if(from!==oldFrom||to!==oldTo){
   for(const [id,layer] of scenes){
    layer.style.zIndex=id===to?1:0
    layer.style.opacity=id===from?1:0
   }
  }
- scenes.get(to).style.opacity=amount
+ scenes.get(to).style.opacity=mix
  if(amount===1&&from!==to)scenes.get(from).style.opacity=0
  else if(from!==to&&oldAmount===1)scenes.get(from).style.opacity=1
  oldFrom=from;oldTo=to;oldAmount=amount
 }
-let w,h
+let w,h,spacing=1,lastResize=false
 function resize(){
  w=innerWidth;h=innerHeight
- stage.style.setProperty('--fit',.72*w/h)
+ const aspect=w/h
+ spacing=aspect<1?Math.max(.67,aspect):1
+ stage.style.setProperty('--fit',Math.min(.74,(.622+.063*ease((aspect-.84)/.29))*aspect/(.33+.67*spacing)))
+ oldAmount=undefined;lastResize=true
  stage.style.setProperty('--wide',.53*w/h)
  const ratio=Math.min(1,1280/w,800/h)
  ctx.canvas.width=Math.round(w*ratio);ctx.canvas.height=Math.round(h*ratio)
  ctx.setTransform(ctx.canvas.width/w,0,0,ctx.canvas.height/h,0,0)
 }
 
-onresize=resize;resize()
 const clamp=x=>Math.min(1,Math.max(0,x))
 function ease(x){x=clamp(x);return x*x*(3-2*x)}
+onresize=resize;resize()
 const mod=(a,b)=>(a%b+b)%b
 let fixed=new URLSearchParams(location.search).get('t')
 const proof=new URLSearchParams(location.search).get('ending')
@@ -81,10 +89,17 @@ function entryAt(n){
 const reel=location.search.includes('reel')
 const period=reel?8/3:8
 const smoother=a=>{a=clamp(a);return a*a*a*(10+a*(-15+6*a))}
-let seconds=0,last=null,nextFrame=0,nextCard=0,lastPhase=NaN
+let seconds=0,last=null,nextFrame=0,lastPhase=NaN
 let flakeTime=0,lastRate=0
+function targetRate(quality){
+ if(quality!=='smooth')return Math.min(playback.fps,quality==='quiet'?15:30)
+ if(playback.profile==='smooth')return 60
+ // The outer part of the easing curve and the hold need fewer frames.
+ const beat=seconds/period
+ return Math.abs(beat-Math.round(beat))<.25?60:30
+}
 function resetClock(){
- last=null;nextFrame=nextCard=0
+ last=null;nextFrame=0
 }
 document.addEventListener('visibilitychange',resetClock)
 function drawSnow(t,quiet){
@@ -106,10 +121,14 @@ function frame(ms){
  if(fixed===null){
   requestAnimationFrame(frame)
   if(document.hidden||playback.paused){resetClock();return}
-  const rate=Math.min(playback.fps,quiet?15:quality==='smooth'?30:25)
-  if(rate!==lastRate){nextFrame=nextCard=0;lastRate=rate}
+  const rate=targetRate(quality)
+  if(rate!==lastRate){
+   if(nextFrame&&lastRate)nextFrame+=1000/rate-1000/lastRate
+   lastRate=rate
+  }
   const dt=last===null?0:Math.max(0,ms-last)/1000
-  seconds+=Math.min(.25,dt)
+  // Limit a late callback without skipping forward through a flip.
+  seconds+=Math.min(quiet ? .09 : .045,dt)
   // A long scheduling gap must not fling foreground flakes down the screen.
   flakeTime+=Math.min(.064,dt)*(quiet ? .65 : 1)
   last=ms
@@ -117,20 +136,13 @@ function frame(ms){
   const stepMs=1000/rate
   if(nextFrame===0||ms-nextFrame>=stepMs)nextFrame=ms
   nextFrame+=stepMs
-  // The snow layer keeps a steady cadence through turns and long holds.
+  // Position follows elapsed time, independently of the render rate.
   drawSnow(flakeTime,quiet)
-  const running=Math.abs(seconds/period-Math.round(seconds/period))<.31
-  if(running||quality==='smooth')nextCard=0
-  else{
-   if(ms+.5<nextCard)return
-   const interval=1000/(quiet?3:8)
-   nextCard=(!nextCard||ms-nextCard>=interval?ms:nextCard)+interval
-  }
  }else drawSnow(Number(fixed),quiet)
  const t=fixed===null?seconds:Number(fixed),beat=t/period,step=Math.floor(beat)
  // The handoff spans both sides of the beat, with no stop at the midpoint.
  const nearest=Math.round(beat),u=beat-nearest
- const travel=smoother(.5+u/(reel ? .94 : .62))
+ const travel=reel?smoother(.5+u/.94):ease(.5+u/.68)
  const phase=nearest-1+travel
  const current=entryAt(step)
  showPlace(entryAt(nearest-1).place,entryAt(nearest).place,travel)
@@ -140,31 +152,37 @@ function frame(ms){
   credit.style.setProperty('--len',current.name.length)
  }
  credit.style.opacity=smoother(Math.abs(u)*8)
- const moving=phase!==lastPhase||fixed!==null
+ const moving=phase!==lastPhase||fixed!==null||lastResize
+ lastResize=false
  lastPhase=phase
  for(let i=0;i<5;i++){
   const node=cards[i],n=i+5*Math.round((phase-i)/5)
   const d=n-phase,angle=d*Math.PI*.4,z=Math.cos(angle),x=Math.sin(angle)
-  if(!moving&&playback.quality==='quiet')continue
+  if(!moving&&quiet)continue
   if(moving){
    const front=frontNodes[i]
    front.style.visibility=Math.abs(d)>.86?'hidden':'visible'
    foils[i].parentElement.style.visibility=Math.abs(d)<.12?'hidden':'visible'
    if(Math.abs(d)<=.86||fixed!==null)drawCard(front,entryAt(n))
   }
-  const flip=180*smoother((Math.abs(d)-.04)/.88)*Math.sign(-d)
+  const flip=180*ease((Math.abs(d)-.04)/.88)*Math.sign(-d)
   const depth=(z-1)*56
   const drift=playback.quality==='quiet'?0:.56*Math.sin(t*Math.PI/4+angle)
-  const dx=x*(54+3*z),dy=-(20-6*z)*(1-z)+x*3+drift
+  const dx=spacing*x*(54+3*z),dy=-(20-6*z)*(1-z)+x*3+drift
   node.style.transform='translate3d('+dx+'vh,'+dy+'vh,'+depth+'vh) rotateZ('+(x*9)+'deg)'
-  node.firstChild.style.transform='rotateY('+(flip-x*25)+'deg)'
-  node.style.zIndex=Math.round(1000*z)+1001
+  if(moving){
+   node.firstChild.style.transform='rotateY('+(flip-x*25)+'deg)'
+   // Change stacking order only as the front pair trade places.
+   const order=Math.round(Math.abs(d))
+   const layer=order===0?'2001':order===1?'1001':'1'
+   if(node.style.zIndex!==layer)node.style.zIndex=layer
+  }
   // Keep the paper opaque. The reflection moves with the card's angle.
   if(Math.abs(d)>.28&&(moving||playback.quality==='smooth')){
    const reflection=12*x+6*Math.sin(t*Math.PI/8+angle)+.085*(flip-180*Math.sign(-d))
    foils[i].style.transform='translateX('+reflection+'%)'
   }
-  if(Math.abs(d)<.8){
+  if(Math.abs(d)<.8&&frontNodes[i].entry){
    const sheen=frontNodes[i].querySelector('.sheen')
    sheen.style.transform='translateX('+105*Math.sin((beat-n)*Math.PI*2+.4)+'%)'
    sheen.style.opacity=.1+.35*Math.abs(Math.sin(flip*Math.PI/180))

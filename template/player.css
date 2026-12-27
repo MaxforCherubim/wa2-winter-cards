@@ -19,7 +19,9 @@
 }
 .track-line { gap: .4em }
 .track-line svg { width: .88em; flex: none; color: #adf1ff }
-.track-title { min-width: 0; flex: 1 }
+.track-title { min-width: 0; flex: 1; gap: .42em; overflow: hidden }
+.track-title > * { flex: none }
+.version:empty { display:none }
 .song {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -31,13 +33,14 @@
   width: var(--length);
   height: 1em;
   font-size: 1em;
-  background: url("art/ost.png") 0 var(--offset) / 12em 8em no-repeat;
+  background: url("art/ost.png") 0 var(--offset) / 12em var(--rows,22em) no-repeat;
   filter: drop-shadow(0 0 .015em #e0f8ff);
   text-indent: 110%;
 }
 .version { font: italic .74em Georgia, serif; letter-spacing: .03em; color: #c2f5ff }
-.version:not(:empty) { margin-left: .2em }
-.track-time { font-size: .6em; font-variant-numeric: tabular-nums; letter-spacing: .06em }
+.version:not(:empty) { font-size:.67em; letter-spacing:.035em; color:#def2ff }
+.song:not(.game-type){font-size:.83em;font-family:"Yu Mincho","Meiryo","Microsoft YaHei",sans-serif}
+.track-time { flex: none; font-size: .6em; font-variant-numeric: tabular-nums; letter-spacing: .06em }
 .track-rail {
   margin-top: .32em;
   height: max(1px, .075em);

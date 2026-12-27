@@ -14,7 +14,7 @@
         "value": "shuffle",
         "options": [
           {
-            "label": "随机播放 · 八首不重复",
+            "label": "全部随机 · 71 首轮播",
             "value": "shuffle"
           },
           {
@@ -22,36 +22,288 @@
             "value": "off"
           },
           {
-            "label": "幸せな記憶 Piano",
-            "value": "071"
+            "label": "冬の街路樹",
+            "value": "001"
+          },
+          {
+            "label": "Dear Friends",
+            "value": "002"
+          },
+          {
+            "label": "イルミネーションタウン",
+            "value": "003"
+          },
+          {
+            "label": "届かない恋 IC Opening",
+            "value": "004"
+          },
+          {
+            "label": "いつか見た景色",
+            "value": "005"
+          },
+          {
+            "label": "SLAPSTICK STREET",
+            "value": "006"
+          },
+          {
+            "label": "穏やかに過ぎゆく時",
+            "value": "007"
+          },
+          {
+            "label": "言葉にできない想い",
+            "value": "008"
           },
           {
             "label": "あの頃のように",
             "value": "009_B"
           },
           {
+            "label": "静かな冬の夜",
+            "value": "010"
+          },
+          {
+            "label": "一途な心",
+            "value": "011"
+          },
+          {
             "label": "氷の刃",
             "value": "012_B"
           },
           {
-            "label": "時の魔法",
-            "value": "064"
+            "label": "本当の、嘘",
+            "value": "013"
           },
           {
-            "label": "恋のような",
-            "value": "079"
+            "label": "WINTER VACATION",
+            "value": "014"
+          },
+          {
+            "label": "聖夜",
+            "value": "015"
+          },
+          {
+            "label": "綺麗で儚いもの",
+            "value": "016"
+          },
+          {
+            "label": "FILL YOU",
+            "value": "017"
+          },
+          {
+            "label": "boy meets girl and girl",
+            "value": "018"
+          },
+          {
+            "label": "WHITE ALBUM 学園祭 Live",
+            "value": "019"
+          },
+          {
+            "label": "SOUND OF DESTINY 学園祭 Live",
+            "value": "020"
+          },
+          {
+            "label": "届かない恋 学園祭 Live",
+            "value": "021"
+          },
+          {
+            "label": "Twinkle Snow",
+            "value": "022"
+          },
+          {
+            "label": "Twinkle Snow Instrumental",
+            "value": "023"
+          },
+          {
+            "label": "Twinkle Snow Piano Quartet",
+            "value": "024"
+          },
+          {
+            "label": "After All ～綴る想い～ Game ver. 1",
+            "value": "025"
+          },
+          {
+            "label": "After All ～綴る想い～ Instrumental",
+            "value": "026"
+          },
+          {
+            "label": "POWDER SNOW Piano 2010",
+            "value": "027"
+          },
+          {
+            "label": "深愛",
+            "value": "028"
+          },
+          {
+            "label": "After All ～綴る想い～",
+            "value": "029"
+          },
+          {
+            "label": "After All ～綴る想い～ Game ver. 2",
+            "value": "030"
+          },
+          {
+            "label": "Extended Winter",
+            "value": "031"
+          },
+          {
+            "label": "POWDER SNOW Guitar solo",
+            "value": "032"
+          },
+          {
+            "label": "POWDER SNOW Piano · Kazusa",
+            "value": "033"
+          },
+          {
+            "label": "届かない恋 Full Version",
+            "value": "034"
+          },
+          {
+            "label": "届かない恋 Game ver. 035",
+            "value": "035"
+          },
+          {
+            "label": "吐露",
+            "value": "040"
+          },
+          {
+            "label": "Snowfalls",
+            "value": "041"
+          },
+          {
+            "label": "キャンドルライト",
+            "value": "042"
+          },
+          {
+            "label": "Honesty",
+            "value": "043"
+          },
+          {
+            "label": "Answer Instrumental",
+            "value": "044"
+          },
+          {
+            "label": "最後に残るもの",
+            "value": "045"
+          },
+          {
+            "label": "溶け合う心",
+            "value": "046"
+          },
+          {
+            "label": "誰かが傷ついても",
+            "value": "047"
+          },
+          {
+            "label": "愛する心 Instrumental",
+            "value": "050"
+          },
+          {
+            "label": "愛する心 Music Box",
+            "value": "051"
+          },
+          {
+            "label": "優しい嘘 Instrumental",
+            "value": "052"
+          },
+          {
+            "label": "優しい嘘 Piano",
+            "value": "053"
+          },
+          {
+            "label": "時の魔法 Instrumental",
+            "value": "054"
+          },
+          {
+            "label": "時の魔法 Piano",
+            "value": "055"
+          },
+          {
+            "label": "closing Instrumental",
+            "value": "056"
+          },
+          {
+            "label": "closing Acoustic Guitar",
+            "value": "057"
+          },
+          {
+            "label": "心はいつもあなたのそばに Instrumental",
+            "value": "058"
+          },
+          {
+            "label": "心はいつもあなたのそばに Piano",
+            "value": "059"
+          },
+          {
+            "label": "幸せな記憶 CC Opening",
+            "value": "060"
           },
           {
             "label": "優しい嘘",
             "value": "061"
           },
           {
+            "label": "愛する心",
+            "value": "062"
+          },
+          {
+            "label": "届かない恋 Coda Opening",
+            "value": "063"
+          },
+          {
+            "label": "時の魔法",
+            "value": "064"
+          },
+          {
+            "label": "closing",
+            "value": "065"
+          },
+          {
             "label": "心はいつもあなたのそばに",
             "value": "066"
           },
           {
-            "label": "届かない恋",
-            "value": "034"
+            "label": "Routes",
+            "value": "067"
+          },
+          {
+            "label": "あなたを想いたい",
+            "value": "068"
+          },
+          {
+            "label": "届かない恋 Valentine Live",
+            "value": "069"
+          },
+          {
+            "label": "POWDER SNOW 弾き語り",
+            "value": "070"
+          },
+          {
+            "label": "幸せな記憶 Piano",
+            "value": "071"
+          },
+          {
+            "label": "届かない恋 Chiaki",
+            "value": "074"
+          },
+          {
+            "label": "Answer Game ver. 1",
+            "value": "075"
+          },
+          {
+            "label": "Answer Game ver. 2",
+            "value": "076"
+          },
+          {
+            "label": "Answer Vocal",
+            "value": "077"
+          },
+          {
+            "label": "恋のような Piano",
+            "value": "078"
+          },
+          {
+            "label": "恋のような",
+            "value": "079"
           },
           {
             "label": "自选本地音乐",
@@ -86,10 +338,22 @@
         "text": "动画模式",
         "value": "auto",
         "options": [
-          {"label": "自动 · 使用电池时节能", "value": "auto"},
-          {"label": "均衡 · 翻牌时提高帧率", "value": "balanced"},
-          {"label": "节能 · 减少飘雪和浮动", "value": "quiet"},
-          {"label": "流畅 · 保持动态效果", "value": "smooth"}
+          {
+            "label": "自动 · 接电 30–60 帧，电池节能",
+            "value": "auto"
+          },
+          {
+            "label": "均衡 · 跟随引擎上限，最高 30 帧",
+            "value": "balanced"
+          },
+          {
+            "label": "节能 · 15 帧，减少飘雪",
+            "value": "quiet"
+          },
+          {
+            "label": "流畅 · 本壁纸独立最高 60 帧",
+            "value": "smooth"
+          }
         ]
       },
       "rarecard": {

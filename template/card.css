@@ -41,9 +41,13 @@
 .mari .portrait:before{background-image:url("mari-top.svg")}
 .picture:not(.complete){top:13.5%}
 .kazusa:not(.variant0) .portrait:before{background-image:url("kazusa-top.svg")}
+.kazusa.variant4 .portrait{aspect-ratio:1280/720;margin-left:-2%}
+.kazusa.variant4 .portrait:before{left:32%;width:41%;right:auto}
+.koharu:not(.variant0) .portrait{aspect-ratio:352/720;margin-left:6%}
+.koharu:not(.variant0) .portrait:before{left:-35%;width:127%;right:auto}
 #stage{left:64%;top:55%;scale:min(.94,var(--wide))}
 article,section{will-change:transform}
-header{left:17%;font-size:min(2.7vw,5.2vh)}
+header{left:15.7%;font-size:min(2.7vw,5.2vh)}
 .plate strong{font-family:"Yu Mincho","SimSun",serif;font-weight:600}
 @media(max-aspect-ratio:5/4){header{left:50%;top:12%;font-size:5vw}#stage{left:50%;top:63%;scale:min(.76,var(--fit))}}
 #locations,#locations>div,#locations:after{position:absolute;inset:0}
@@ -52,7 +56,7 @@ header{left:17%;font-size:min(2.7vw,5.2vh)}
 #locations:after{content:"";z-index:2;background:linear-gradient(90deg,#05142acf,#0b183940 45%,#10193538),linear-gradient(0deg,#040e2777,transparent 60%)}
 .waLogo{display:block;aspect-ratio:365/38;background:currentColor;mask:var(--wordmark) left bottom/140.274% 673.684% no-repeat}
 .brand.waLogo{top:5%;width:51%;background:linear-gradient(#304978,#102751 64%,#487eaf)}
-h1.waLogo{width:min(26vw,48vh);color:white;margin:2.4vh auto}
+h1.waLogo{width:min(23.2vw,45vh);color:white;margin:2.4vh auto}
 .back{
  background:linear-gradient(136deg,#fff8f3,#faf5f8 42%,#ecf2fc 100%);
  box-shadow:0 0 0 .12vh #eff4ff,0 1vh 3.5vh #081b3850;
@@ -92,24 +96,53 @@ header{filter:drop-shadow(0 1px 6px #03091d)}
 #locations .kazusa{background-position:left center}
 #locations:after{background:linear-gradient(90deg,#09182c91,#07122959 36%,#0d1e3933),linear-gradient(0deg,#0615356b,transparent 60%)}
 header{filter:drop-shadow(0 1px 4px #001236) drop-shadow(0 1px 10px #082549)}
+/* The lettering has a fixed aspect ratio. Keep it in the central safe area,
+   then extend the stage lighting into any space around the painting. */
 #locations .festival{
- --width:clamp(139vw,170.22vh,177vw);background-size:var(--width) 95.75vh;background-position:center bottom
+ --width:min(170.22vh,205vw);
+ background-size:100% 150%;background-position:center bottom;
 }
-.festival:before,.festival:after{
- content:"";position:absolute;left:50%;width:var(--width);top:0;height:calc(4.25vh + .55px);
- transform:translateX(-50%);pointer-events:none
+.banner{
+ position:absolute;top:0;left:50%;transform:translateX(-50%);width:var(--width);
+ aspect-ratio:1280/752;background:inherit;background-size:100% 95.745%;background-position:center bottom;
 }
-.festival:before{
- background-image:inherit;background-position:center top;background-size:100% 95.75vh;
- transform:translateX(-50%) scaleY(-1)
+.banner:before,.banner:after{
+ content:"";position:absolute;inset:0 0 auto;height:calc(4.255% + .5px);pointer-events:none
 }
-.festival:after{background:url("art/festival-crown.svg") center/100% 100% no-repeat}
-@media (min-aspect-ratio:5/4){#locations .festival{--width:max(100vw,170.22vh)}}
-@media (max-aspect-ratio:17/10){.campus #nowPlaying{font-size:min(1.25vw,2vh);right:2vw}}
-@media (max-aspect-ratio:3/2){.campus #nowPlaying{top:17vh}}
-@media (max-aspect-ratio:5/4){
- .campus header{top:23%;left:50%}
- .campus #nowPlaying{top:auto;bottom:1.3vh;right:50%;font-size:min(3.6vw,1.4vh)}
+.banner:before{background-image:inherit;background-position:center top;background-size:100% 2250%;transform:scaleY(-1)}
+.banner:after{background:url("art/festival-crown.svg") center/100% 100% no-repeat}
+@media(min-aspect-ratio:17/10){
+ .banner{mask-image:linear-gradient(90deg,transparent 0%,black 8% 92%,transparent)}
+ .festival:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 67% 104% at 50% 1%,#6088bc 3%,#11294f 52%,#06142b 88%)}
+}
+@media(max-aspect-ratio:17/10){.campus #nowPlaying{font-size:min(1.25vw,2vh);right:2vw}}
+@media(max-aspect-ratio:3/2){.campus #nowPlaying{top:17vh}}
+@media(min-aspect-ratio:21/10){
+ header{left:21%}#stage{left:63%;scale:.93}
+}
+@media(min-aspect-ratio:27/10){
+ header{left:26%}#stage{left:61%}
+}
+@media(max-aspect-ratio:5/4){
+ header{top:18%;font-size:min(5vw,5.2vh)}
+ #stage{top:62.5%;scale:min(.7,var(--fit))}
+ .campus header{top:26.7%;left:50%}
+ .campus #nowPlaying{top:auto;bottom:4.2vh;right:50%;font-size:min(3.55vw,1.65vh)}
+}
+@media(min-aspect-ratio:83/100) and (max-aspect-ratio:5/4){
+ .campus header small,.campus #ornament{display:none}
+ .campus h1.waLogo{margin:0 auto;width:min(38vw,42vh)}
+}
+@media(max-aspect-ratio:83/100){
+ .banner{mask-image:linear-gradient(black 0% 64%,transparent)}
+ .festival{background-color:#0f2842}
+ #locations .festival{background-size:auto 110%;background-position:50% bottom}
+ header,.campus header{top:24%}
+ #stage{top:59%}
+ #name{display:block;margin-top:1.1em;font-size:.32em}
+ #name:before{font-size:min(3.5vw,2.25vh);margin-bottom:.38em}
+ #nowPlaying,.campus #nowPlaying{top:auto;bottom:5.3vh;right:50%;font-size:min(3.9vw,2.15vh)}
+ h1.waLogo{width:54vw;margin:1.05vh auto}
 }
 #locations .vows{background-position:42% 48%}
 #locations .vows:before{

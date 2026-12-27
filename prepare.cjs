@@ -16,7 +16,7 @@ for (const dir of [special, main, music].filter(Boolean)) {
 function check(dir, files) {
   for (const name of files) fs.accessSync(path.join(dir, name), fs.constants.R_OK)
 }
-const tracks = ['071','009_B','012_B','064','079','061','066','034']
+const tracks = require('./template/tracks.js').soundtrack.map(([id])=>id)
   .filter(id => music && fs.existsSync(path.join(music,id+'.ogg')))
 check(special, ['char.pak', 'bak.pak', 'grp.pak', 'fnt.pak'])
 check(main, ['grp.pak'])
@@ -26,7 +26,7 @@ const dest = fs.mkdtempSync(path.join(__dirname, 'private-'))
 const root = path.join(dest, 'CardEdition')
 fs.mkdirSync(root)
 for (const dir of ['art','portraits', 'music']) fs.mkdirSync(path.join(root,dir))
-for (const file of ['index.html','cards.js','scene.js','card.css','player.js','player.css','project.json',
+for (const file of ['index.html','tracks.js','cards.js','scene.js','card.css','player.js','player.css','project.json',
                     'crown.svg','kazusa-top.svg','koharu-top.svg','mari-top.svg',
                     'art/card-frost.svg','art/festival-crown.svg','art/ice-seal.svg']) {
   fs.copyFileSync(path.join(__dirname,'template',file),path.join(root,file),fs.constants.COPYFILE_EXCL)
@@ -60,8 +60,8 @@ function convert(folder, pack, map, subdir='art', ext='.jpg') {
   })
 }
 const portraits = {kazusa:'kaz003101', koharu:'koh001001', chiaki:'izu004002', mari:'mar002001'}
-for (const id of ['kaz001104','kaz006101','set003102','set001101','set006102','koh006001',
-                  'koh018001','izu001002','izu002001','mar004002','mar022004']) portraits[id] = id
+for (const id of ['kaz001104','kaz006101','set003102','set001101','set006102','kaz007101','kaz022100','set002102','set009212','koh019003',
+                  'koh018003','izu001002','izu002003','mar004002','mar022004']) portraits[id] = id
 convert(special,'char',portraits,'portraits','.png')
 convert(special,'bak',{kazusa:'b105300', setsuna:'b100101', koharu:'b203813', mari:'b202703',
   chiaki:'b201510', festival:'b106400', theater:'b201500'})

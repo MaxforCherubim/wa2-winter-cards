@@ -2,33 +2,45 @@
  const player=new Audio()
  player.preload='none'
  // Rows match art/ost.png. Keep the version separate from the Japanese glyphs.
- const songs={
-  '071':   ['幸せな記憶',0,' Piano'],
-  '009_B': ['あの頃のように',1],
-  '012_B': ['氷の刃',2],
-  '064':   ['時の魔法',3],
-  '079':   ['恋のような',4],
-  '061':   ['優しい嘘',5],
-  '066':   ['心はいつもあなたのそばに',6],
-  '034':   ['届かない恋',7]
- }
+ const songs=Object.fromEntries(soundtrack.map(([id,name,variant])=>{
+  const row=gameTitles.indexOf(name)
+  return [id,[name,row<0?undefined:row,variant?' '+variant:'']]
+ }))
  const library=Object.keys(songs)
  const panel=document.querySelector('#nowPlaying')
+ const title=panel.querySelector('.track-title')
  const song=panel.querySelector('.song'),version=panel.querySelector('.version')
  const time=panel.querySelector('.track-time'),fill=panel.querySelector('.track-rail div')
  let mode='shuffle',track='',volume=.12,custom='',paused=false,configured=false,showTrack=true
- let queue=[],lastTrack='071'
- try{lastTrack=localStorage.getItem('wa2.lastTrack')||lastTrack}catch{}
+ const failed=new Set()
+ let queue=[],lastTrack=''
+ try{
+  lastTrack=localStorage.getItem('wa2.lastTrack')||''
+  const saved=JSON.parse(localStorage.getItem('wa2.shuffle')||'null')
+  if(saved?.ids===library.join()&&Array.isArray(saved.queue)&&saved.queue.every(id=>library.includes(id))&&new Set(saved.queue).size===saved.queue.length)queue=saved.queue
+ }catch{}
  function nextSong(){
-  if(!queue.length){
-   queue=shuffle(library.slice())
-   // Keep the first draw of a new round different from the previous song.
-   if(queue.length>1&&queue[queue.length-1]===lastTrack){
-    const i=Math.floor(Math.random()*(queue.length-1))
-    ;[queue[i],queue[queue.length-1]]=[queue[queue.length-1],queue[i]]
-   }
+  if(!queue.length)queue=shuffle(library.filter(id=>!failed.has(id)))
+  // Space out alternate performances of a single song when possible.
+  const last=queue.length-1
+  if(last>0&&songs[queue[last]][0]===songs[lastTrack]?.[0]){
+   let i=queue.findIndex(id=>songs[id][0]!==songs[lastTrack][0])
+   if(i<0)i=queue.findIndex(id=>id!==lastTrack)
+   if(i>=0)[queue[i],queue[last]]=[queue[last],queue[i]]
   }
   return queue.pop()
+ }
+ function recover(){
+  hide()
+  if(mode==='shuffle'&&track&&songs[track]){
+   failed.add(track)
+   track=''
+   if(failed.size<library.length){
+    setTimeout(update,100)
+    return
+   }
+  }
+  relinquish()
  }
  let active=false,fadeStart=null,fadeTimer=0,gain=0
  // Fade in once, including on a monitor whose volume slider was left at 100%.
@@ -77,15 +89,37 @@
  }
  const urlFor=file=>'file:///'+file.split('/').map((s,i)=>i?encodeURIComponent(s):s).join('/')
  const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
+ // Keep the time fixed and fit the title and version together, on one line.
+ let fittedWidth=0
+ function fitTitle(){
+  if(panel.hidden)return
+  title.style.fontSize=''
+  fittedWidth=title.clientWidth
+  if(!fittedWidth)return
+  const needed=title.scrollWidth
+  if(needed>fittedWidth){
+   title.style.fontSize=Math.max(.72,(fittedWidth-3)/needed)+'em'
+  }
+  // Only a custom filename can be arbitrarily long.
+  if(track==='custom')song.style.maxWidth='100%'
+ }
+ if(window.ResizeObserver)new ResizeObserver(()=>{
+  if(title.clientWidth!==fittedWidth)fitTitle()
+ }).observe(title)
+ else window.addEventListener('resize',fitTitle)
  function showTitle(){
   const [name,row,suffix='']=songs[track]||[custom.split('/').pop().replace(/\.[^.]+$/,'')]
   song.textContent=name
   version.textContent=suffix
+  song.style.maxWidth=''
+  fittedWidth=0
   song.classList.toggle('game-type',row!==undefined&&glyphs.naturalWidth>0)
   if(row!==undefined){
+   song.style.setProperty('--rows',gameTitles.length+'em')
    song.style.setProperty('--length',name.length+'em')
    song.style.setProperty('--offset',-row+'em')
   }
+  fitTitle()
  }
  function sync(){
   const t=player.currentTime,d=player.duration
@@ -93,6 +127,7 @@
   if(panel.hidden)return
   const stamp=clock(t)+' / '+clock(d)
   if(time.textContent!==stamp)time.textContent=stamp
+  if(!fittedWidth)fitTitle()
   fill.style.width=Math.min(100,100*t/d)+'%'
  }
  function hide(){
@@ -107,6 +142,9 @@
    lastTrack=track
    try{localStorage.setItem('wa2.lastTrack',track)}catch{}
   }
+  if(mode==='shuffle'){
+   try{localStorage.setItem('wa2.shuffle',JSON.stringify({ids:library.join(),queue}))}catch{}
+  }
   sync()
  })
  player.addEventListener('ended',()=>{
@@ -116,7 +154,7 @@
   update()
  })
  for(const event of ['pause','emptied'])player.addEventListener(event,hide)
- player.addEventListener('error',()=>{hide();relinquish()})
+ player.addEventListener('error',recover)
  for(const event of ['timeupdate','durationchange','seeked'])player.addEventListener(event,sync)
  function update(){
   if(!configured||paused||volume===0||mode==='off'||(mode==='custom'&&!custom)){
@@ -127,6 +165,7 @@
   }
   if(!hasOutput())return
   if(!track)track=mode==='shuffle'?nextSong():mode
+  if(!track){relinquish();hide();return}
   player.loop=mode!=='shuffle'
   const url=track==='custom'?urlFor(custom):'music/'+track+'.ogg'
   if(player.getAttribute('src')!==url){
@@ -150,7 +189,7 @@
    if(p.ost&&p.ost.value!==mode){
     mode=p.ost.value
     track=''
-    queue=[]
+    failed.clear()
    }
    if(p.musicvolume)volume=Math.max(0,Math.min(1,p.musicvolume.value/100))
    if(p.ownmusic)custom=localPath(p.ownmusic.value)

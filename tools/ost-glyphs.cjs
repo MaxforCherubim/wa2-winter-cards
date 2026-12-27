@@ -21,7 +21,7 @@ function render(rows,out,cols,check=false){
  }))
  require('child_process').execFileSync('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',width+'x'+height,'-i','-',out],{input:buf})
 }
-const names=['幸せな記憶','あの頃のように','氷の刃','時の魔法','恋のような','優しい嘘','心はいつもあなたのそばに','届かない恋']
-const correction={幸:4,記:2,憶:1,頃:5,氷:12,刃:7,時:6,魔:14,法:13,恋:15,優:14,嘘:0,心:7,届:11}
+const {gameTitles:names}=require('../template/tracks.js')
+const correction={幸:4,記:2,憶:1,頃:5,氷:12,刃:7,時:6,魔:14,法:13,恋:15,優:14,嘘:0,心:7,届:11,冬:10,街:1,路:15,樹:6,見:4,景:3,色:7,穏:1,過:1,言:4,葉:14,想:8,静:8,夜:14,一:0,途:10,深:7,聖:8,愛:0,吐:10,露:15,最:5,後:4,残:5,溶:14,合:5,誰:9,傷:7}
 render(names.map(name=>[...name].map(ch=>table[ch]+(correction[ch]||0))),'CardEdition/art/ost.png',12)
 }

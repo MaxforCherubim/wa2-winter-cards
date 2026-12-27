@@ -1,11 +1,12 @@
 const album=[
- ['kazusa','冬马 和纱','TOUMA KAZUSA',1,'#afcaff',['kazusa','kaz001104','kaz006101']],
- ['setsuna','小木曾 雪菜','OGISO SETSUNA',-2,'#ffc7da',['set003102','set001101','set006102']],
- ['koharu','杉浦 小春','SUGIURA KOHARU',-6,'#ace3dd',['koharu','koh006001','koh018001']],
- ['chiaki','和泉 千晶','IZUMI CHIAKI',5,'#ffe0b2',['chiaki','izu001002','izu002001']],
+ ['kazusa','冬马 和纱','TOUMA KAZUSA',1,'#afcaff',['kazusa','kaz001104','kaz006101','kaz007101','kaz022100']],
+ ['setsuna','小木曾 雪菜','OGISO SETSUNA',-2,'#ffc7da',['set003102','set001101','set006102','set002102','set009212']],
+ ['koharu','杉浦 小春','SUGIURA KOHARU',-6,'#ace3dd',['koharu','koh019003','koh018003']],
+ ['chiaki','和泉 千晶','IZUMI CHIAKI',5,'#ffe0b2',['chiaki','izu001002','izu002003']],
  ['mari','风冈 麻理','KAZAOKA MARI',4,'#cfbbec',['mari','mar004002','mar022004']]
 ].map(([id,name,en,x,tint,files],row)=>files.map((file,v)=>{
  const art=new Image()
+ art.decoding='async'
  art.src='portraits/'+file+'.png'
  const place=({
   kazusa:['festival','kazusa','kazusa'],
@@ -24,7 +25,8 @@ function shuffle(a){
 const bags=[],previous=[],rounds=new Map()
 function outfit(i){
  if(!bags[i]?.length){
-  do{bags[i]=shuffle([0,1,2])}while(bags[i][2]===previous[i])
+  const variants=album[i].map((_,k)=>k)
+  do{bags[i]=shuffle(variants)}while(variants.length>1&&bags[i][variants.length-1]===previous[i])
  }
  return previous[i]=bags[i].pop()
 }
@@ -32,7 +34,7 @@ function outfit(i){
 const order=location.search.includes('t=')?[0,1,2,3,4]:shuffle([[0,1],[2],[3],[4]]).flat()
 function cardAt(n){
  const r=Math.floor(n/5),i=order[mod(n,5)]
- if(fixed!==null||n<0)return album[i][mod(r,3)]
+ if(fixed!==null||n<0)return album[i][mod(r,album[i].length)]
  if(!rounds.has(r)){
   const pair=outfit(0)
   rounds.set(r,[pair,pair,outfit(2),outfit(3),outfit(4)])
