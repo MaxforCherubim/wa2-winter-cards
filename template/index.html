@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="mark.css"><title>白色相簿 2 · 冬の記憶</title>
+<style>
+*{box-sizing:border-box}
+html{background:#07182e}body{margin:0;overflow:hidden;color:#f1f7ff;background:radial-gradient(ellipse at 85% 56%,#9ebbd2 0%,#46658a 29%,transparent 65%),linear-gradient(157deg,#050f23,#1c3656 55%,#0b1d39 84%,#040e21);font-family:"Times New Roman",serif}
+canvas,#stage,body{position:absolute;inset:0;width:100%;height:100%}
+#stage{left:67%;top:49%;width:0;height:0;perspective:165vh;scale:min(1,var(--wide))}
+article,section{position:absolute;inset:0;transform-style:preserve-3d}
+article{height:65vh;width:47.32vh;margin:-32.5vh -23.66vh}
+.face{position:absolute;inset:0;overflow:hidden;border-radius:2.2vh;backface-visibility:hidden;box-shadow:0 0 0 .14vh #d7ecff,0 .3vh .4vh #031c3966,0 3vh 6vh #020c2155}
+.front{background:center/cover;transform:translateZ(.08vh)}
+.back{transform:rotateY(180deg) translateZ(.08vh)}
+header{position:absolute;top:48%;left:18%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;text-shadow:0 2px 20px #96c6ff66;font-size:min(3vw,6.15vh)}
+h1{font:normal 1em "Times New Roman";letter-spacing:.095em;margin:.29em 0 .4em}
+i{color:#aad9ff;font-size:1.28em}
+small{font:normal .27em "Yu Mincho","SimSun",serif;letter-spacing:.64em;color:#d1e7ff}
+#name{font-size:.25em;letter-spacing:.43em;color:#d7eaff;margin-top:2.6em}
+#ornament{display:flex;align-items:center;justify-content:center;gap:.3em}
+#ornament:before,#ornament:after{content:'';width:1.25em;height:1px;background:#dcf1ff80}
+#ornament svg{width:.56em}
+@media(max-aspect-ratio: 5/4){header{left:50%;top:14%;font-size:5vw}#stage{left:50%;top:61%;scale:min(.76,var(--fit))}#name{display:none}}
+</style>
+<div id="locations"></div>
+<div id="stage"></div>
+<header><small>冬 の 記 憶</small><h1 class="waLogo" aria-label="WHITE ALBUM 2"></h1><div id="ornament"></div><div id="name"></div></header>
+<canvas id="snow"></canvas>
+<link rel="stylesheet" href="player.css">
+<aside id="nowPlaying" aria-label="正在播放" hidden>
+  <div class="track-line">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M7 5 21 2v15a3.8 2.9 -15 1 1-1.7-2.45V7L8.7 9.3V19a3.8 2.9 -15 1 1-1.7-2.45Z"/>
+    </svg>
+    <span class="track-title" aria-live="polite"><span class="song"></span><span class="version"></span></span>
+    <span class="track-time"></span>
+  </div>
+  <div class="track-rail" aria-hidden="true"><div></div></div>
+</aside>
+<link rel="stylesheet" href="card.css"><script src="cards.js"></script><script src="scene.js"></script><script src="player.js"></script>

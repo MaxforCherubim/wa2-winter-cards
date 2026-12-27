@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -48 512 52">
+ <defs>
+  <linearGradient id="satin" x2=".65" y2="1">
+   <stop stop-color="#b5c4e2"/><stop offset=".5" stop-color="#7684a5"/><stop offset="1" stop-color="#5b647f"/>
+  </linearGradient>
+ </defs>
+ <path d="M197 3L210 -24 Q225 -31 245 -28 C274 -29 298 -19 314 3" fill="#2d3449" stroke="#140f0e" stroke-width="1.6"/>
+ <path d="M223 -26 Q240 -29 255 -27 L250 -25 Q241 -27 233 -25Z" fill="#424a60"/>
+ <path d="M211 3V-10 Q251 -11 273 3Z" fill="#16151a"/>
+ <path d="M140 3L149 -22 Q151 -26 159 -27 Q195 -36 228 -37 L221 3" fill="#16151a" stroke="#100e10" stroke-width="1.6"/>
+ <path d="M140.4 3L150 -22 Q151 -25 158 -26 Q192 -35 226 -36 Q188 -24 160 3Z" fill="url(#satin)"/>
+ <path d="M159 3 Q185 -25 226 -36 Q195 -23 162 3Z" fill="#a7b7e1"/>
+ <path d="M177 3Q194 -10 222 -16L220 3Z" fill="#060606"/>
+ <path d="M181 2Q200 -12 222 -14" fill="none" stroke="#45414b"/>
+ <path d="M226 -36L223 -23L219 -25L206 -21Z" fill="#28282f"/>
+</svg>

@@ -1,0 +1,14 @@
+private-*/
+*.pak
+*.tga
+*.png
+*.jpg
+*.webp
+*.ogg
+*.mp3
+*.wav
+*.mp4
+mark.css
+node_modules/
+Thumbs.db
+.DS_Store

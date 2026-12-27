@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 32" preserveAspectRatio="none">
+  <!-- Continue only the strokes that reach the upper edge of the stage painting. -->
+  <defs>
+    <linearGradient id="paper">
+      <stop stop-color="#fdfffd" stop-opacity="0"/>
+      <stop stop-color="#fdfffd" offset=".045"/><stop stop-color="#fdfffd" offset=".96"/>
+      <stop stop-color="#fdfffd" stop-opacity="0" offset="1"/>
+    </linearGradient>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="394" x2="895">
+      <stop stop-color="#598ece"/><stop offset=".45" stop-color="#4a7fc6"/><stop offset="1" stop-color="#568acd"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#paper)" d="M361 0H927V32H361Z"/>
+  <g fill="url(#ink)">
+    <path d="M394 32v-4h7v4zm8 0V14h8v18zm9 0v-5h6v5zM417 32l9-19 10 2-1 5h14v12z"/>
+    <path d="M461 32V15h11v17zm14 0V22h20l-1-9h10l1 9h3l-2-6 7-3 3 9v10Z"/>
+    <path d="M543 32V13h13v19zM591 32l5-20 11 3-2 17zm33 0V13h12v19Z"/>
+    <path d="M652 32V15h53v17h-12v-7h-30v7Z"/>
+    <path d="M715 32l-3-14 11-4 5 18zm19 0-3-16 11-3 5 19zm19 0 5-19 12 4-5 15Z"/>
+    <path d="M776 32V14h56v18h-11v-8h-34v8zm22 0v-6h12v6Z"/>
+    <path d="M841 32l9-19 10 2-1 5h13l2 3v-4h21v13h-54Z"/>
+  </g>
+</svg>

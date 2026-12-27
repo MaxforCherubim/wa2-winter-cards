@@ -1,0 +1,151 @@
+.front{background:radial-gradient(circle at 103% 28%,var(--tint),transparent 25%),radial-gradient(circle at 4% 63%,#ffdeea,transparent 34%),linear-gradient(146deg,#fff6ee,#f7f9ff 45%,#cde3fa);color:#344672;box-shadow:inset 0 0 0 .16vh white,0 3vh 6vh #061e3a60}
+.dots{position:absolute;inset:0;background:radial-gradient(#fff 25%,transparent 30%) 0 0/.9vh .9vh;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 65%);transform:rotate(15deg)}
+.brand{position:absolute;left:5%;top:4%;font-size:1.93vh;letter-spacing:.39vh;text-shadow:0 .1vh .14vh white}
+.brand sup{position:absolute;top:-.48vh;right:3vh;font: .59vh serif;letter-spacing:.07vh}
+.brand em{font-size:3.3vh;color:#438bc0}
+
+.art{position:absolute;transform:translateX(-50%);filter:drop-shadow(.95vh .18vh #699bd156)}
+.plate{position:absolute;bottom:10%;left:4%;width:92%;height:10%;display:flex;justify-content:space-around;align-items:center;border-radius:50%;background:linear-gradient(90deg,transparent,#628cbdcf 22%,#4683bedd 56%,#8fc6e4dc 78%,transparent);border-block:.14vh solid #effaff;color:white;text-align:center;text-shadow:0 0 .4vh #17214e,0 .1vh .2vh #17214e;box-shadow:0 0 1.4vh #72afe763}
+.plate svg{width:3.7vh}
+.plate strong{font: bold 2.5vh "SimSun",serif;letter-spacing:.18vh}
+.plate span{display:block;font:1.34vh Arial;letter-spacing:.17vh}
+.sheen{position:absolute;inset:0 -18%;pointer-events:none;background:linear-gradient(117deg,transparent 23%,#84ffff6b 33%,#cfa2ff88 43%,#fffcc8cb 50%,#8df6f866 57%,transparent 77%)}
+
+
+.picture{position:absolute;inset:12% 0 0;overflow:hidden;background:linear-gradient(100deg,transparent,var(--tint),transparent) top/100% .18vh no-repeat}
+.art{height:101%;top:0}
+.ice-seal,.back-print:after{
+ position:absolute;aspect-ratio:1;pointer-events:none;
+ background:url("art/ice-seal.svg") center/contain no-repeat
+}
+.front>.ice-seal{width:14.5%;right:3.3%;top:1.3%;opacity:.32}
+.back-print:after{content:"";width:15.55%;right:3.05%;top:3.85%;opacity:.54;transform:rotate(20deg)}
+.copyright{position:absolute;bottom:1.5%;right:3%;font:1.05vh Arial;color:#243051;text-shadow:0 0 .2vh white}
+.plate{background:linear-gradient(90deg,transparent,#6686b4db 22%,#416caada 56%,#8fc6e4db 78%,transparent)}
+.plate span{font-size:1.47vh}
+.plate strong{font-family:"Microsoft YaHei",sans-serif;font-weight:500}
+.picture{clip-path:ellipse(111% 100% at 50% 100%);background:linear-gradient(160deg,#ffffff52,transparent 35%)}
+.copyright{text-shadow:0 0 .25vh white,0 0 .2vh white,0 0 .2vh white}
+/* A separate vector layer extends the source above its first row. */
+.picture.complete{clip-path:none;overflow:visible;background:none;top:17.5%}
+.portrait{position:absolute;top:0;height:107%;aspect-ratio:512/720;transform:translateX(-50%);filter:drop-shadow(.95vh .18vh #699bd156)}
+.portrait:before{content:"";position:absolute;inset:-6.666667% 0 auto;height:7.222222%;background:url("crown.svg") center/100% 100% no-repeat}
+.portrait .art{height:100%;filter:none}
+
+.picture{clip-path:none;background:none}
+.picture.koharu{top:15.2%}
+.koharu .portrait{aspect-ratio:488/720;height:104%}
+.koharu .portrait:before{background-image:url("koharu-top.svg")}
+.picture.mari{top:16%}
+.mari .portrait{aspect-ratio:376/720;height:105%}
+.mari .portrait:before{background-image:url("mari-top.svg")}
+.picture:not(.complete){top:13.5%}
+.kazusa:not(.variant0) .portrait:before{background-image:url("kazusa-top.svg")}
+#stage{left:64%;top:55%;scale:min(.94,var(--wide))}
+article,section{will-change:transform}
+header{left:17%;font-size:min(2.7vw,5.2vh)}
+.plate strong{font-family:"Yu Mincho","SimSun",serif;font-weight:600}
+@media(max-aspect-ratio:5/4){header{left:50%;top:12%;font-size:5vw}#stage{left:50%;top:63%;scale:min(.76,var(--fit))}}
+#locations,#locations>div,#locations:after{position:absolute;inset:0}
+#locations{overflow:hidden;isolation:isolate;z-index:0}
+#locations>div{background:center/cover no-repeat}
+#locations:after{content:"";z-index:2;background:linear-gradient(90deg,#05142acf,#0b183940 45%,#10193538),linear-gradient(0deg,#040e2777,transparent 60%)}
+.waLogo{display:block;aspect-ratio:365/38;background:currentColor;mask:var(--wordmark) left bottom/140.274% 673.684% no-repeat}
+.brand.waLogo{top:5%;width:51%;background:linear-gradient(#304978,#102751 64%,#487eaf)}
+h1.waLogo{width:min(26vw,48vh);color:white;margin:2.4vh auto}
+.back{
+ background:linear-gradient(136deg,#fff8f3,#faf5f8 42%,#ecf2fc 100%);
+ box-shadow:0 0 0 .12vh #eff4ff,0 1vh 3.5vh #081b3850;
+}
+.back .foil{
+ position:absolute;inset:0 -48%;
+ background:
+  linear-gradient(130deg,transparent 29%,#e2dcff8f 33%,#bfeff656 36%,#dcffc875 39%,#fff1b973 42%,#ffd5d487 45%,transparent 50%),
+  radial-gradient(ellipse 22% 84% at 46% 96%,#bcfff59c,transparent 46%),
+  linear-gradient(117deg,transparent 48%,#f9d3e35c 53%,#cfc2fa82 57%,#c8e9ff6e 62%,#e2ffc871 66%,#ffcabb61 72%,transparent 80%);
+}
+.back-print{
+ position:absolute;inset:0;
+ background:url("art/card-mark.png") center 46.6%/67.5% auto no-repeat,
+            url("art/card-frost.svg") center/100% 100% no-repeat;
+}
+.back-credit{
+ position:absolute;bottom:3.8%;width:100%;text-align:center;
+ font:500 1.055vh/1 "Segoe UI",Arial,sans-serif;color:#49628c;
+}
+.back:after{
+ content:"";position:absolute;inset:0;
+ box-shadow:inset 0 .16vh .3vh #fff,inset 0 -.25vh .4vh #7994ba3f;
+ background:linear-gradient(118deg,#ffffff3d,transparent 45%,#99b2dc12);
+}
+header{filter:drop-shadow(0 1px 6px #03091d)}
+.plate strong{display:block;filter:drop-shadow(0 1px 1px #11284f)}
+.plate div>span{margin-top:.15vh}
+.kanji,.plate .kanji,#name:before{
+ display:block;height:1em;width:calc(var(--len)*1em);margin:auto;font-size:3.1vh;
+ background:url("art/names.png") 0 var(--row)/6em 6em no-repeat;
+}
+#name:before{content:"";font-size:min(1.6vw,2.65vh);margin-bottom:.5em}
+@media(max-aspect-ratio:5/4){h1.waLogo{width:42vw}}
+
+#locations .chiaki{background-size:auto max(100vh,85vw);background-position:88% 40%}
+#locations .kazusa{background-position:left center}
+#locations:after{background:linear-gradient(90deg,#09182c91,#07122959 36%,#0d1e3933),linear-gradient(0deg,#0615356b,transparent 60%)}
+header{filter:drop-shadow(0 1px 4px #001236) drop-shadow(0 1px 10px #082549)}
+#locations .festival{
+ --width:clamp(139vw,170.22vh,177vw);background-size:var(--width) 95.75vh;background-position:center bottom
+}
+.festival:before,.festival:after{
+ content:"";position:absolute;left:50%;width:var(--width);top:0;height:calc(4.25vh + .55px);
+ transform:translateX(-50%);pointer-events:none
+}
+.festival:before{
+ background-image:inherit;background-position:center top;background-size:100% 95.75vh;
+ transform:translateX(-50%) scaleY(-1)
+}
+.festival:after{background:url("art/festival-crown.svg") center/100% 100% no-repeat}
+@media (min-aspect-ratio:5/4){#locations .festival{--width:max(100vw,170.22vh)}}
+@media (max-aspect-ratio:17/10){.campus #nowPlaying{font-size:min(1.25vw,2vh);right:2vw}}
+@media (max-aspect-ratio:3/2){.campus #nowPlaying{top:17vh}}
+@media (max-aspect-ratio:5/4){
+ .campus header{top:23%;left:50%}
+ .campus #nowPlaying{top:auto;bottom:1.3vh;right:50%;font-size:min(3.6vw,1.4vh)}
+}
+#locations .vows{background-position:42% 48%}
+#locations .vows:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(135deg,#26204277,#72547826 50%,#fbd8a745)
+}
+.vow-print{
+ position:absolute;inset:0;text-align:center;
+ --ink:#393052;--paper:#faf6f5;--gold:#9e7344;
+ background:var(--paper);color:var(--ink);
+}
+.vow-print.setsuna{--ink:#683f45;--paper:#fff8ee;--gold:#ac7441}
+.vow-heading{position:absolute;top:7.7%;width:100%;font:600 .98vh Georgia,serif;letter-spacing:.36vh;color:var(--gold)}
+.vow-heading .waLogo{width:56%;margin:0 auto 1.45vh;background:linear-gradient(var(--ink),var(--gold))}
+.vow-photo{position:absolute;top:19%;left:5.5%;width:89%;outline:.1vh solid #b99159;outline-offset:.28vh}
+.vow-photo img{display:block;width:100%;height:auto}
+.vow-print:before{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse at 60% 110%,#eedeb585,transparent 60%),
+            linear-gradient(115deg,#e6e8ffc9,#fff9 35%,transparent 58%,#fff8);
+}
+.vow-rim{
+ position:absolute;z-index:1;inset:2.1% 2.9%;border:.11vh solid #fff9dbeb;border-radius:1.4vh;
+ box-shadow:0 0 0 .11vh #b89353ad,inset 0 0 .18vh #7053317d;
+ outline:.095vh solid #d3ad69ba;outline-offset:-.5vh
+}
+.vow-caption{position:absolute;z-index:2;top:59%;left:6%;width:88%}
+.vow-symbol{display:flex;justify-content:center;align-items:center;gap:1.45vh;color:var(--gold)}
+.vow-symbol svg{width:6.8vh;filter:drop-shadow(0 .16vh .11vh #fff)}
+.vow-symbol:before,.vow-symbol:after{content:"";height:.1vh;width:8.3vh;background:linear-gradient(90deg,transparent,#b48a48)}
+.vow-symbol:after{transform:rotate(180deg)}
+.vow-kanji{display:flex;align-items:center;justify-content:center;gap:.9vh;margin:1.55vh auto 0}
+.vow-kanji .kanji{font-size:3vh;margin:0;filter:brightness(.25) sepia(.4)}
+.vow-kanji em{font:italic 2.3vh Georgia,serif;color:var(--gold)}
+.vow-names{font:italic 3.15vh/1.3 Georgia,"Times New Roman",serif;margin:.65vh auto 1.55vh;letter-spacing:.055vh}
+.vow-names em{font-size:.79em;color:var(--gold)}
+.vow-edition{font:600 1.08vh/1.4 Georgia,serif;letter-spacing:.42vh;color:var(--gold)}
+.vow-print>.ice-seal{bottom:3.4%;width:8%;left:46%;filter:sepia(1) saturate(1.8);opacity:.72}
+.vow-print+.copyright{right:5.7%;bottom:3.8%;font-size:.67vh;color:#756887a6;text-shadow:none}

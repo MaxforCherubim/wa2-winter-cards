@@ -1,0 +1,68 @@
+#nowPlaying {
+  position: absolute;
+  top: 3.1vh;
+  right: 3vw;
+  width: min(18.8em, 92vw);
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  color: #ebfbff;
+  font: 500 clamp(15px, 2.45vh, 54px)/1 "Segoe UI", "Yu Gothic UI", sans-serif;
+  filter: drop-shadow(0 .04em .08em #00142f) drop-shadow(0 0 .24em #041a37);
+  animation: track-enter .45s ease-out;
+}
+@keyframes track-enter { from { opacity: 0 } }
+.track-line, .track-title {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.track-line { gap: .4em }
+.track-line svg { width: .88em; flex: none; color: #adf1ff }
+.track-title { min-width: 0; flex: 1 }
+.song {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: .8em;
+  letter-spacing: .02em;
+}
+/* A row of 40px glyphs from the game's font, with the song name kept as text. */
+.song.game-type {
+  width: var(--length);
+  height: 1em;
+  font-size: 1em;
+  background: url("art/ost.png") 0 var(--offset) / 12em 8em no-repeat;
+  filter: drop-shadow(0 0 .015em #e0f8ff);
+  text-indent: 110%;
+}
+.version { font: italic .74em Georgia, serif; letter-spacing: .03em; color: #c2f5ff }
+.version:not(:empty) { margin-left: .2em }
+.track-time { font-size: .6em; font-variant-numeric: tabular-nums; letter-spacing: .06em }
+.track-rail {
+  margin-top: .32em;
+  height: max(1px, .075em);
+  background: #e0f6ff61;
+  border-radius: 1em;
+}
+.track-rail div {
+  height: 100%;
+  border-radius: inherit;
+  width: 0;
+  background: #aff6ff;
+  box-shadow: 0 0 .28em #81e6ff;
+  position: relative;
+}
+.track-rail div::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: .21em;
+  height: .21em;
+  transform: translate(50%, -50%) rotate(45deg);
+  background: white;
+  box-shadow: 0 0 .3em #9eedff;
+}
+@media (max-aspect-ratio: 5/4) {
+  #nowPlaying { font-size: min(4.85vw, 2.25vh); right: 50%; transform: translateX(50%); top: 2vh }
+}

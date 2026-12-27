@@ -1,0 +1,25 @@
+name: 使用问题
+description: 反馈安装、卡片、音乐、显示器或性能问题
+title: "[反馈] "
+body:
+  - type: markdown
+    attributes:
+      value: 请勿上传游戏文件、原画、音频或含个人信息的日志。涉及结局时请在标题注明剧透。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 发生了什么？你希望看到什么？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎样重现？
+      placeholder: 例如，接上外接主屏后，把壁纸应用到左侧的笔记本内屏。
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 使用环境
+      description: 请说明系统和 Wallpaper Engine 版本、分辨率、主副屏、动画模式、是否接电。安装问题请附 Node.js 和 FFmpeg 版本。

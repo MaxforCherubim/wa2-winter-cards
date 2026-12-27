@@ -1,0 +1,103 @@
+{
+  "title": "白色相簿 2 · 冬の記憶 | 五人收藏卡",
+  "description": "五人收藏卡 · 角色场景与本地游戏原声。壁纸制作 MaxforCherubim。仅供个人使用，禁止售卖。游戏素材 © AQUAPLUS。",
+  "type": "web",
+  "file": "index.html",
+  "preview": "cover.jpg",
+  "visibility": "private",
+  "general": {
+    "properties": {
+      "ost": {
+        "type": "combo",
+        "order": 1,
+        "text": "游戏原声 / OST",
+        "value": "shuffle",
+        "options": [
+          {
+            "label": "随机播放 · 八首不重复",
+            "value": "shuffle"
+          },
+          {
+            "label": "关闭",
+            "value": "off"
+          },
+          {
+            "label": "幸せな記憶 Piano",
+            "value": "071"
+          },
+          {
+            "label": "あの頃のように",
+            "value": "009_B"
+          },
+          {
+            "label": "氷の刃",
+            "value": "012_B"
+          },
+          {
+            "label": "時の魔法",
+            "value": "064"
+          },
+          {
+            "label": "恋のような",
+            "value": "079"
+          },
+          {
+            "label": "優しい嘘",
+            "value": "061"
+          },
+          {
+            "label": "心はいつもあなたのそばに",
+            "value": "066"
+          },
+          {
+            "label": "届かない恋",
+            "value": "034"
+          },
+          {
+            "label": "自选本地音乐",
+            "value": "custom"
+          }
+        ]
+      },
+      "musicvolume": {
+        "type": "slider",
+        "order": 2,
+        "text": "配乐音量",
+        "value": 12,
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "ownmusic": {
+        "type": "textinput",
+        "order": 3,
+        "text": "自选音乐 · 粘贴本地 OGG / WAV / MP3 路径",
+        "value": ""
+      },
+      "showtrack": {
+        "type": "bool",
+        "order": 4,
+        "text": "显示曲名和播放进度",
+        "value": true
+      },
+      "quality": {
+        "type": "combo",
+        "order": 5,
+        "text": "动画模式",
+        "value": "auto",
+        "options": [
+          {"label": "自动 · 使用电池时节能", "value": "auto"},
+          {"label": "均衡 · 翻牌时提高帧率", "value": "balanced"},
+          {"label": "节能 · 减少飘雪和浮动", "value": "quiet"},
+          {"label": "流畅 · 保持动态效果", "value": "smooth"}
+        ]
+      },
+      "rarecard": {
+        "type": "bool",
+        "order": 6,
+        "text": "隐藏纪念卡（含结局剧透）",
+        "value": true
+      }
+    }
+  }
+}
