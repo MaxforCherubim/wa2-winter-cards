@@ -36,6 +36,29 @@ const scenes=new Map([...places].map(place=>{
  sceneRoot.append(layer)
  return [place,layer]
 }))
+const trackPanel=document.getElementById('nowPlaying')
+function trackDock(place){
+ // Tall screens keep the transport below the cards for the whole rotation.
+ if(w<=.83*h)return 'home'
+ if(place==='cafe')return w<=1.25*h?'bottom':'left'
+ if(place==='festival'&&(w<=1.74*h||w<1080))return w<=1.25*h?'bottom':'below-banner'
+ return 'home'
+}
+function placeTrack(from,to,amount){
+ const start=trackDock(from),end=trackDock(to)
+ let dock=start,alpha=1
+ if(start!==end){
+  // The café sign appears earlier than the stage banner. Reverse the same
+  // envelope on exit. Keep the anchor change inside a fully invisible gap.
+  const lead=place=>place==='cafe' ? .18 : .39
+  const pivot=start==='home'?lead(to):end==='home'?1-lead(from):.5
+  const offset=amount-pivot
+  alpha=ease((Math.abs(offset)-.022)/.13)
+  if(offset>=0)dock=end
+ }
+ if(trackPanel.dataset.dock!==dock)trackPanel.dataset.dock=dock
+ trackPanel.style.opacity=alpha
+}
 let oldFrom,oldTo,oldAmount
 function showPlace(from,to,amount){
  if(from===to)amount=1
@@ -48,7 +71,7 @@ function showPlace(from,to,amount){
  if(oldFrom==='festival'||oldTo==='festival'||oldFrom==='cafe'||oldTo==='cafe'||festival>0||cafe>0)
   stage.style.translate='0 '+(ease(festival/.52)*(w/h<=1.25?2.5:10)+ease(cafe/.65)*(w/h<=1.25?0:8.5))+'vh'
  document.body.classList.toggle('campus',light>.01)
- document.body.classList.toggle('tearoom',cafe>.04)
+ placeTrack(from,to,amount)
  if(from!==oldFrom||to!==oldTo){
   for(const [id,layer] of scenes){
    layer.style.zIndex=id===to?1:0

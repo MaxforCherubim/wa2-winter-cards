@@ -125,7 +125,9 @@
   const t=player.currentTime,d=player.duration
   panel.hidden=!showTrack||!active||player.paused||!!player.error||!(Number.isFinite(d)&&d>0)
   if(panel.hidden)return
-  const stamp=clock(t)+' / '+clock(d)
+  const duration=clock(d),stamp=clock(t)+' / '+duration
+  const reserve=duration+' / '+duration
+  if(time.dataset.reserve!==reserve)time.dataset.reserve=reserve
   if(time.textContent!==stamp)time.textContent=stamp
   if(!fittedWidth)fitTitle()
   fill.style.width=Math.min(100,100*t/d)+'%'

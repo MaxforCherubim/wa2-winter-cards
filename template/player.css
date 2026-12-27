@@ -17,7 +17,7 @@
   align-items: center;
   white-space: nowrap;
 }
-.track-line { gap: .4em }
+.track-line { gap: .4em; height: 1em }
 .track-line svg { width: .88em; flex: none; color: #adf1ff }
 .track-title { min-width: 0; flex: 1; gap: .42em; overflow: hidden }
 .track-title > * { flex: none }
@@ -40,7 +40,9 @@
 .version { font: italic .74em Georgia, serif; letter-spacing: .03em; color: #c2f5ff }
 .version:not(:empty) { font-size:.67em; letter-spacing:.035em; color:#def2ff }
 .song:not(.game-type){font-size:.83em;font-family:"Yu Mincho","Meiryo","Microsoft YaHei",sans-serif}
-.track-time { flex: none; font-size: .6em; font-variant-numeric: tabular-nums; letter-spacing: .06em }
+.track-time { flex: none; font-size: .6em; font-variant-numeric: tabular-nums; letter-spacing: .06em; text-align: right }
+/* Reserve the widest timestamp at the start of a song, including long files. */
+.track-time::before { content: attr(data-reserve); display: block; height: 0; visibility: hidden }
 .track-rail {
   margin-top: .32em;
   height: max(1px, .075em);
@@ -66,6 +68,13 @@
   background: white;
   box-shadow: 0 0 .3em #9eedff;
 }
+/* Moving the player must not change the width or trigger title fitting. */
+#nowPlaying[data-dock="left"] { left: 3vw; right: auto }
+#nowPlaying[data-dock="below-banner"] { top: 17.4vh }
 @media (max-aspect-ratio: 5/4) {
   #nowPlaying { font-size: min(4.85vw, 2.25vh); right: 50%; transform: translateX(50%); top: 2vh }
+  #nowPlaying[data-dock="bottom"] { top: auto; bottom: 4.2vh }
+}
+@media (max-aspect-ratio: 83/100) {
+  #nowPlaying { top: auto; bottom: 5.3vh; font-size: min(3.9vw, 2.15vh) }
 }

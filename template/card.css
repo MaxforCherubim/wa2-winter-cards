@@ -95,11 +95,7 @@ header{filter:drop-shadow(0 1px 6px #03091d)}
 #locations .chiaki{background-size:auto max(100vh,85vw);background-position:88% 40%}
 #locations .kazusa{background-position:left center}
 #locations .cafe{background-size:max(100%,197vh) auto;background-position:right clamp(-22vh,calc(20vh - 17vw),-10vh)}
-@media(min-aspect-ratio:1251/1000){
- .tearoom #nowPlaying{left:3vw;right:auto}
-}
 @media(max-aspect-ratio:5/4){
- .tearoom #nowPlaying{top:auto;bottom:4.2vh;right:50%;font-size:min(3.55vw,1.65vh)}
  #locations .cafe{background-size:cover;background-position:right top}
 }
 #locations:after{background:linear-gradient(90deg,#09182c91,#07122959 36%,#0d1e3933),linear-gradient(0deg,#0615356b,transparent 60%)}
@@ -123,8 +119,6 @@ header{filter:drop-shadow(0 1px 4px #001236) drop-shadow(0 1px 10px #082549)}
  .banner{mask-image:linear-gradient(90deg,transparent 0%,black 8% 92%,transparent)}
  .festival:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 67% 104% at 50% 1%,#6088bc 3%,#11294f 52%,#06142b 88%)}
 }
-@media(max-aspect-ratio:17/10){.campus #nowPlaying{font-size:min(1.25vw,2vh);right:2vw}}
-@media(max-aspect-ratio:3/2){.campus #nowPlaying{top:17vh}}
 @media(min-aspect-ratio:21/10){
  header{left:21%}#stage{left:63%;scale:.93}
 }
@@ -135,7 +129,6 @@ header{filter:drop-shadow(0 1px 4px #001236) drop-shadow(0 1px 10px #082549)}
  header{top:18%;font-size:min(5vw,5.2vh)}
  #stage{top:62.5%;scale:min(.7,var(--fit))}
  .campus header{top:26.7%;left:50%}
- .campus #nowPlaying{top:auto;bottom:4.2vh;right:50%;font-size:min(3.55vw,1.65vh)}
 }
 @media(min-aspect-ratio:83/100) and (max-aspect-ratio:5/4){
  .campus header small,.campus #ornament{display:none}
@@ -149,7 +142,6 @@ header{filter:drop-shadow(0 1px 4px #001236) drop-shadow(0 1px 10px #082549)}
  #stage{top:59%}
  #name{display:block;margin-top:1.1em;font-size:.32em}
  #name:before{font-size:min(3.5vw,2.25vh);margin-bottom:.38em}
- #nowPlaying,.campus #nowPlaying{top:auto;bottom:5.3vh;right:50%;font-size:min(3.9vw,2.15vh)}
  h1.waLogo{width:54vw;margin:1.05vh auto}
 }
 #locations .vows{background-position:42% 48%}
